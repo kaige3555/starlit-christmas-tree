@@ -230,7 +230,7 @@ drawButton.addEventListener("click", () => {
   void blessingToast.offsetWidth;
 
   blessingToast.textContent = drawUniqueBlessing();
-  familyNotice.textContent = "鼎伴学华南交付中心";
+  familyNotice.textContent = "鼎伴学\n华南交付中心";
   blessingToast.classList.add("show");
   familyNotice.classList.add("show");
 

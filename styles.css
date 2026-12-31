@@ -323,7 +323,7 @@ h1 em {
   text-align: center;
 }
 .draw-hint { margin: 0; color: rgba(248, 241, 220, .56); }
-.draw-hint { font-size: 10px; letter-spacing: .1em; }
+.draw-hint { font-size: 10px; letter-spacing: .1em; line-height: 1.55; }
 .draw-button {
   min-width: 300px;
   min-height: 58px;
@@ -385,6 +385,8 @@ h1 em {
   color: rgba(255, 240, 168, .78);
   font-size: 11px;
   letter-spacing: .06em;
+  line-height: 1.5;
+  white-space: pre-line;
   text-shadow: 0 0 12px rgba(255, 215, 0, .55);
   pointer-events: none;
   opacity: 0;
