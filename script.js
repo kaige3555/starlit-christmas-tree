@@ -1,12 +1,12 @@
 const starCanvas = document.getElementById("stars");
 const starContext = starCanvas.getContext("2d");
-const yearCanvas = document.getElementById("yearParticles");
-const yearContext = yearCanvas.getContext("2d");
+const trophyCanvas = document.getElementById("trophyParticles");
+const trophyContext = trophyCanvas.getContext("2d");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let stars = [];
 let fireworks = [];
-let yearPoints = [];
+let trophyPoints = [];
 
 function resizeCanvas(canvas, context) {
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -28,34 +28,66 @@ function resizeStars() {
   }));
 }
 
-function makeYearParticles() {
-  const { width, height } = resizeCanvas(yearCanvas, yearContext);
+function makeTrophyParticles() {
+  const { width, height } = resizeCanvas(trophyCanvas, trophyContext);
   const sampleCanvas = document.createElement("canvas");
-  sampleCanvas.width = 1200;
-  sampleCanvas.height = 720;
+  sampleCanvas.width = 900;
+  sampleCanvas.height = 700;
   const sampleContext = sampleCanvas.getContext("2d", { willReadFrequently: true });
   sampleContext.clearRect(0, 0, sampleCanvas.width, sampleCanvas.height);
   sampleContext.fillStyle = "#ffffff";
-  sampleContext.textAlign = "center";
-  sampleContext.textBaseline = "middle";
-  sampleContext.font = "700 440px Georgia, serif";
-  sampleContext.fillText("2027", sampleCanvas.width / 2, sampleCanvas.height / 2);
+
+  sampleContext.beginPath();
+  sampleContext.moveTo(270, 110);
+  sampleContext.lineTo(630, 110);
+  sampleContext.lineTo(590, 315);
+  sampleContext.quadraticCurveTo(575, 390, 510, 425);
+  sampleContext.lineTo(390, 425);
+  sampleContext.quadraticCurveTo(325, 390, 310, 315);
+  sampleContext.closePath();
+  sampleContext.fill();
+
+  sampleContext.lineWidth = 40;
+  sampleContext.lineCap = "round";
+  sampleContext.beginPath();
+  sampleContext.moveTo(286, 155);
+  sampleContext.lineTo(205, 155);
+  sampleContext.quadraticCurveTo(180, 335, 330, 340);
+  sampleContext.moveTo(614, 155);
+  sampleContext.lineTo(695, 155);
+  sampleContext.quadraticCurveTo(720, 335, 570, 340);
+  sampleContext.strokeStyle = "#ffffff";
+  sampleContext.stroke();
+
+  sampleContext.fillRect(418, 415, 64, 112);
+  sampleContext.beginPath();
+  sampleContext.moveTo(340, 515);
+  sampleContext.quadraticCurveTo(450, 480, 560, 515);
+  sampleContext.lineTo(610, 585);
+  sampleContext.lineTo(290, 585);
+  sampleContext.closePath();
+  sampleContext.fill();
+  sampleContext.fillRect(260, 600, 380, 38);
 
   const pixels = sampleContext.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
-  yearPoints = [];
-  for (let y = 0; y < sampleCanvas.height; y += 9) {
-    for (let x = 0; x < sampleCanvas.width; x += 9) {
-      if (pixels[(y * sampleCanvas.width + x) * 4 + 3] > 100 && Math.random() > 0.12) {
-        yearPoints.push({
-          x: (x / sampleCanvas.width) * width,
-          y: (y / sampleCanvas.height) * height,
-          radius: Math.random() * 1.35 + 0.45,
-          phase: Math.random() * Math.PI * 2
-        });
+  const candidates = [];
+  for (let y = 0; y < sampleCanvas.height; y += 5) {
+    for (let x = 0; x < sampleCanvas.width; x += 5) {
+      if (pixels[(y * sampleCanvas.width + x) * 4 + 3] > 100) {
+        candidates.push({ x, y });
       }
     }
   }
-  document.body.classList.add("particles-ready");
+  trophyPoints = Array.from({ length: 500 }, (_, index) => {
+    const point = candidates[Math.floor((index * candidates.length) / 500)];
+    return {
+      x: (point.x / sampleCanvas.width) * width,
+      y: (point.y / sampleCanvas.height) * height,
+      radius: Math.random() * 1.5 + 0.8,
+      phase: Math.random() * Math.PI * 2
+    };
+  });
+  document.body.classList.add("trophy-ready");
 }
 
 function launchFirework(
@@ -114,25 +146,25 @@ function draw(time = 0) {
     return particle.life > 0;
   });
 
-  const yearBounds = yearCanvas.getBoundingClientRect();
-  yearContext.clearRect(0, 0, yearBounds.width, yearBounds.height);
-  yearPoints.forEach((point) => {
+  const trophyBounds = trophyCanvas.getBoundingClientRect();
+  trophyContext.clearRect(0, 0, trophyBounds.width, trophyBounds.height);
+  trophyPoints.forEach((point) => {
     const alpha = 0.46 + (Math.sin(time * 0.002 + point.phase) + 1) * 0.27;
-    yearContext.beginPath();
-    yearContext.arc(point.x, point.y, point.radius, 0, Math.PI * 2);
-    yearContext.fillStyle = `rgba(255, ${Math.floor(205 + alpha * 50)}, 30, ${alpha})`;
-    yearContext.shadowBlur = point.radius > 1.3 ? 8 : 0;
-    yearContext.shadowColor = "#ffd700";
-    yearContext.fill();
+    trophyContext.beginPath();
+    trophyContext.arc(point.x, point.y, point.radius, 0, Math.PI * 2);
+    trophyContext.fillStyle = `rgba(255, ${Math.floor(205 + alpha * 50)}, 30, ${alpha})`;
+    trophyContext.shadowBlur = point.radius > 1.3 ? 8 : 0;
+    trophyContext.shadowColor = "#ffd700";
+    trophyContext.fill();
   });
-  yearContext.shadowBlur = 0;
+  trophyContext.shadowBlur = 0;
 
   if (!reducedMotion || fireworks.length > 0) requestAnimationFrame(draw);
 }
 
 function resizeAll() {
   resizeStars();
-  makeYearParticles();
+  makeTrophyParticles();
 }
 
 resizeAll();
@@ -186,13 +218,15 @@ drawButton.addEventListener("click", () => {
   void blessingToast.offsetWidth;
 
   blessingToast.textContent = blessings[Math.floor(Math.random() * blessings.length)];
-  familyNotice.textContent =
-    `🎉 第 ${1000 + Math.floor(Math.random() * 9000)} 位家人点亮了新年星光`;
+  familyNotice.textContent = "鼎伴学华南交付中心 · 我们在一起就会了不起！";
   blessingToast.classList.add("show");
   familyNotice.classList.add("show");
 
   const centerX = window.innerWidth / 2;
   const centerY = window.innerHeight * 0.47;
+  scene.classList.remove("celebrate");
+  void scene.offsetWidth;
+  scene.classList.add("celebrate");
   launchFirework(centerX - 72, centerY, 1.25);
   launchFirework(centerX + 66, centerY - 28, 1.15);
   launchFirework(centerX, centerY + 22, 1.3);
@@ -201,6 +235,7 @@ drawButton.addEventListener("click", () => {
   window.setTimeout(() => {
     blessingToast.classList.remove("show");
     familyNotice.classList.remove("show");
+    scene.classList.remove("celebrate");
     drawButton.disabled = false;
   }, 3600);
 });

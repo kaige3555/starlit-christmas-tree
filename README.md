@@ -1,6 +1,6 @@
 # 2027 元旦快乐
 
-A New Year's Eve page with a particle-built 2027, rising lanterns, fireworks, and a one-click lucky-wish draw.
+A New Year's Eve page with a 500-particle community trophy, rising lanterns, fireworks, and a one-click lucky-wish draw. The trophy is a decorative animation; it does not collect or store avatars or personal data.
 
 ## Run locally
 
