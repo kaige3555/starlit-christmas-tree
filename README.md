@@ -2,6 +2,8 @@
 
 A New Year's Eve page with a 500-particle community trophy, rising lanterns, fireworks, and a one-click lucky-wish draw. The trophy is a decorative animation; it does not collect or store avatars or personal data.
 
+The blessing draw combines 100 curated phrases in each of three categories for one million possible messages, and avoids repeats during the current page session.
+
 ## Run locally
 
 Serve this directory with any static web server, for example:
