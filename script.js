@@ -199,28 +199,74 @@ const blessingParts = {
   blessings: `前程似锦，未来可期|万事顺意，日日欢喜|心中有光，脚下有路|所念皆有回响，所愿皆能实现|好运常伴，笑容常在|平安喜乐，年年有余|身边有爱，远方有光|勇气满满，前路宽广|心有所悦，业有所成|每一天都闪闪发光|眼里有星河，心中有山海|家人安康，岁月温柔|温暖常在，欢喜常来|梦想开花，好事到家|生活明朗，万物可爱|所行皆坦途，所遇皆美好|不负热爱，不负时光|好事连连，喜乐绵绵|心有所盼，未来可期|收获成长，也收获快乐|平安顺遂，喜乐无忧|带着希望，奔赴更好的明天|被爱包围，也闪闪发光|春风得意，步步生花|日日有收获，岁岁皆欢喜|梦想有回声，生活有惊喜|家和人安，幸福绵长|一路有星光，一路有掌声|胸有丘壑，眼有星光|万般美好，都如期而至|好运相随，所遇皆甜|心怀热望，奔向晴朗|既有乘风破浪的勇气，也有从容休息的底气|前路灿烂，身边温暖|所求皆如愿，所行皆坦荡|家人常伴，幸福常新|笑容有光，日子有盼|不负努力，不负自己|万事胜意，平安常乐|梦想不远，未来很甜|一路繁花相送，满心欢喜相迎|平凡日子里也有数不尽的幸福|每个清晨都有新的希望|心有暖阳，万事明亮|所得皆所盼，所遇皆良善|向阳而行，终会花开|喜乐安宁，幸福常伴|认真生活的人终会被温柔以待|勇敢追梦，也记得好好爱自己|把日子过成自己喜欢的模样|前有远方，身有力量|岁岁平安，步步向前|眼中有光，心底有爱|乘风而起，拥抱更好的自己|你所珍惜的，都能长长久久|身边有知己，心里有底气|每份真诚都遇见温柔回应|好风景在路上，好消息在前方|把热爱过成闪闪发光的日常|家人闲坐，灯火可亲|有梦可追，有人可依|勇敢的人总能等到好消息|把每一天都过得值得纪念|风雨之后，处处是晴朗|历经努力，终见繁花|心有所安，未来有盼|身边尽是善意，前方尽是好事|永远有人支持，永远值得期待|小小心愿，渐渐都能实现|新岁常欢愉，年年皆胜意|所到之处皆有惊喜|所有美好都与你不期而遇|喜悦常伴，心愿渐圆|带着勇敢去看更大的世界|做自己的光，也成为别人的光|每次出发都有新的礼物|收获健康、快乐和自在|让爱与好运一路同行|所遇皆知己，所行皆无憾|有勇气改变，也有智慧等待|心安即是归处，努力自有回响|春风送暖，喜事连连|日子有奔头，生活有甜头|被温柔以待，也勇敢奔赴热爱|有梦不觉天涯远，努力终会有回甘|愿你笑得坦荡，活得闪亮|每一步都算数，每一份爱都珍贵|福气常相伴，欢喜不打烊|做喜欢的事，见想见的人|前途熠熠，岁月温良|心中有爱，所向皆暖|在自己的时区里从容绽放|年年有今日，岁岁有新章|向着光亮，一路生花|与美好相遇，与幸福同行|希望常在，未来可期|所爱皆在身边，所盼终有回音|所行皆坦荡，所愿皆成真|新的一年，红红火火，好运连连|万事皆有可能，未来皆可期待`.split("|"),
   closings: `也愿你每天都留一点时间给快乐。|愿你始终记得，你已经很努力了。|累的时候记得休息，出发时继续闪亮。|也愿你的身边总有并肩同行的人。|愿每次抬头，都能看见希望。|愿生活常有小惊喜，心里常有小欢喜。|愿你的认真总能被温柔看见。|愿家人的笑声成为你前行的力量。|也愿你常常为自己感到骄傲。|愿我们一起把新的日子过得更加闪亮。`.split("|")
 };
-const blessingCount =
-  blessingParts.journeys.length *
-  blessingParts.achievements.length *
-  blessingParts.blessings.length *
-  blessingParts.closings.length;
 const usedBlessings = new Set();
+const coachThanks = [
+  "一直以来的认真付出",
+  "耐心的陪伴与指导",
+  "每一次真诚的鼓励",
+  "专业细致的引导",
+  "日复一日的坚守",
+  "温暖用心的陪伴",
+  "倾注的时间与心血",
+  "默默付出的心力",
+  "遇到困难时的支持",
+  "点亮成长的每份心意",
+  "一次次耐心解答",
+  "始终如一的关怀",
+  "陪伴大家进步的努力",
+  "始终如一的责任与热爱",
+  "认真负责的每个瞬间",
+  "每一次用心的沟通",
+  "坚定可靠的守护",
+  "真诚专业的付出",
+  "悉心的教导与陪伴",
+  "一路同行的温暖"
+];
+const coachLifeWishes = [
+  "生活顺心如意",
+  "每天都有好心情",
+  "平安喜乐常相伴",
+  "所愿皆有回响",
+  "忙碌时也记得休息",
+  "所遇皆温暖",
+  "幸福常在身边",
+  "日日有欢喜",
+  "家人安康，万事顺意",
+  "眼里有光，心中有爱",
+  "工作生活皆顺遂",
+  "生活有甜，心中有光",
+  "收获快乐与从容",
+  "新岁常安，万事皆顺",
+  "身边常有温暖相伴",
+  "一切美好如期而至",
+  "日子舒心，前路明亮",
+  "常有小惊喜与小欢喜",
+  "从容自在，幸福常伴",
+  "生活明朗，万事可爱"
+];
+const coachStudyWishes = blessingParts.achievements.filter(
+  (wish) =>
+    !/(考|答题|复习|学业|举手|学期|院校|成绩|练习|高光)/.test(wish) &&
+    /(学习|所学|知识|本领|技能|能力|求知|成长|进步|目标|难题|方法|精进|新领域|新课题|学会|才华|实力|创造|视野|自信|成果|机会|成就|挑战|擅长|选择)/.test(wish)
+);
+const coachBlessingCount =
+  coachThanks.length *
+  coachStudyWishes.length *
+  coachLifeWishes.length;
 
 function drawUniqueBlessing() {
-  if (usedBlessings.size === blessingCount) usedBlessings.clear();
+  if (usedBlessings.size === coachBlessingCount) usedBlessings.clear();
   let index;
   do {
-    index = Math.floor(Math.random() * blessingCount);
+    index = Math.floor(Math.random() * coachBlessingCount);
   } while (usedBlessings.has(index));
   usedBlessings.add(index);
 
-  const blessingIndex = index % blessingParts.blessings.length;
-  index = Math.floor(index / blessingParts.blessings.length);
-  const achievementIndex = index % blessingParts.achievements.length;
-  index = Math.floor(index / blessingParts.achievements.length);
-  const journeyIndex = index % blessingParts.journeys.length;
-  const closingIndex = Math.floor(index / blessingParts.journeys.length);
-  return `愿你${blessingParts.journeys[journeyIndex]}，${blessingParts.achievements[achievementIndex]}，${blessingParts.blessings[blessingIndex]}！${blessingParts.closings[closingIndex]}`;
+  const lifeIndex = index % coachLifeWishes.length;
+  index = Math.floor(index / coachLifeWishes.length);
+  const studyIndex = index % coachStudyWishes.length;
+  const thanksIndex = Math.floor(index / coachStudyWishes.length);
+  return `感谢教练们${coachThanks[thanksIndex]}，你们的付出一定会被看见！愿教练们${coachStudyWishes[studyIndex]}，${coachLifeWishes[lifeIndex]}！`;
 }
 
 const drawButton = document.getElementById("drawButton");
