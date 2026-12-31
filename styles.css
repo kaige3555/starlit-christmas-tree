@@ -322,8 +322,7 @@ h1 em {
   padding: 10px 20px 22px;
   text-align: center;
 }
-.draw-note, .draw-hint { margin: 0; color: rgba(248, 241, 220, .56); }
-.draw-note { font-family: "Songti SC", "SimSun", serif; font-size: 13px; letter-spacing: .12em; }
+.draw-hint { margin: 0; color: rgba(248, 241, 220, .56); }
 .draw-hint { font-size: 10px; letter-spacing: .1em; }
 .draw-button {
   min-width: 300px;
@@ -351,10 +350,20 @@ h1 em {
 
 .blessing-toast {
   position: fixed;
-  z-index: 8;
+  z-index: 50;
   left: 50%;
   top: 49%;
   width: min(900px, calc(100% - 36px));
+  min-height: 100px;
+  padding: 22px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 215, 0, .48);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(52, 16, 31, .96), rgba(11, 27, 53, .96));
+  box-shadow: 0 18px 70px rgba(0, 0, 0, .45), 0 0 45px rgba(255, 215, 0, .22);
+  backdrop-filter: blur(12px);
   color: #fff0a8;
   font-family: Georgia, "Songti SC", "SimSun", serif;
   font-size: clamp(26px, 3.2vw, 48px);
@@ -364,9 +373,10 @@ h1 em {
   text-shadow: 0 0 10px #ffd700, 0 0 26px rgba(255, 215, 0, .9), 0 0 58px rgba(255, 107, 107, .65);
   pointer-events: none;
   opacity: 0;
+  visibility: hidden;
   transform: translate(-50%, -50%);
 }
-.blessing-toast.show { animation: blessingReveal 3.6s ease both; }
+.blessing-toast.show { visibility: visible; animation: blessingReveal 4.2s ease both; }
 .family-notice {
   position: fixed;
   z-index: 9;

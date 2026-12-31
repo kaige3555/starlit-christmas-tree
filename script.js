@@ -249,5 +249,5 @@ drawButton.addEventListener("click", () => {
     familyNotice.classList.remove("show");
     scene.classList.remove("celebrate");
     drawButton.disabled = false;
-  }, 3600);
+  }, 4200);
 });
