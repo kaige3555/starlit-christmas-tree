@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07151d" />
-    <title>元旦快乐</title>
+    <meta name="theme-color" content="#07152b" />
+    <title>2027 元旦快乐</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='58'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -12,95 +12,60 @@
     <canvas id="stars" aria-hidden="true"></canvas>
 
     <header class="nav">
-      <a class="brand" href="#" aria-label="New Year home">
+      <a class="brand" href="#" aria-label="跨年之夜首页">
         <span class="brand-mark" aria-hidden="true">✦</span>
-        <span>Midnight</span>
+        <span>跨年之夜</span>
       </a>
-      <nav aria-label="Main navigation">
-        <a class="active" href="#story">此刻</a>
-        <a href="#memories">美好回忆</a>
-        <a href="#wish">许个愿</a>
+      <nav aria-label="主导航">
+        <a class="active" href="#story">新年序曲</a>
+        <a href="#memories">星河寄语</a>
+        <a href="#wish">抽取好运</a>
       </nav>
-      <button class="sound-button" id="soundButton" type="button" aria-label="Toggle ambient sound" aria-pressed="false">
-        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </button>
+      <div class="year-badge">2027 <span>·</span> 元旦快乐</div>
     </header>
 
     <main id="story">
       <section class="hero">
         <div class="copy">
-          <p class="eyebrow"><span></span> Welcome to 2027</p>
-          <h1><em>元旦快乐</em></h1>
-          <p class="lede">As the midnight sky opens above us, every spark becomes a promise and every wish finds its place among the stars.</p>
+          <p class="eyebrow"><span></span> A New Beginning <span></span></p>
+          <h1>把心愿，<br />写给<em>新的一年。</em></h1>
+          <p class="lede">新的一年，星光不负赶路人，万事顺意，前程似锦！</p>
           <div class="actions">
-            <button class="primary" id="wishButton" type="button">
-              <span>Make a Wish</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </button>
             <button class="light-button" id="lightButton" type="button" aria-pressed="true">
               <span class="light-icon" aria-hidden="true">✦</span>
-              <span>Lights <b id="lightState">on</b></span>
+              <span>星光 <b id="lightState">闪耀</b></span>
             </button>
           </div>
+          <p class="signature" id="memories">愿每一步，都奔向心之所向。</p>
         </div>
 
-        <div class="scene" id="scene" aria-label="A golden holiday tree beneath fireworks and a starry night sky">
-          <div class="moon" aria-hidden="true"></div>
-          <div class="snow-drift drift-one" aria-hidden="true"></div>
-          <div class="snow-drift drift-two" aria-hidden="true"></div>
-
-          <div class="tree-wrap">
-            <div class="tree-glow"></div>
-            <div class="star-top" aria-hidden="true">
-              <span></span>
-            </div>
-            <div class="tree">
-              <div class="tier tier-1"></div>
-              <div class="tier tier-2"></div>
-              <div class="tier tier-3"></div>
-              <div class="tier tier-4"></div>
-              <div class="trunk"></div>
-            </div>
-            <div class="garland garland-1"></div>
-            <div class="garland garland-2"></div>
-            <div class="garland garland-3"></div>
-            <div class="ornaments" aria-hidden="true">
-              <i class="ornament gold o1"></i>
-              <i class="ornament champagne o2"></i>
-              <i class="ornament pearl o3"></i>
-              <i class="ornament gold o4"></i>
-              <i class="ornament champagne o5"></i>
-              <i class="ornament pearl o6"></i>
-              <i class="ornament gold o7"></i>
-              <i class="ornament champagne o8"></i>
-              <i class="ornament pearl o9"></i>
-              <i class="ornament gold o10"></i>
-              <i class="ornament champagne o11"></i>
-              <i class="ornament pearl o12"></i>
-            </div>
-            <div class="lights" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <div class="presents" aria-hidden="true">
-              <div class="present silver-present"><span></span></div>
-              <div class="present gold-present"><span></span></div>
-              <div class="present champagne-present"><span></span></div>
-            </div>
+        <div class="scene" id="scene" aria-label="粒子组成的2027字样、烟花和升空的孔明灯">
+          <div class="scene-glow" aria-hidden="true"></div>
+          <div class="year-art" aria-hidden="true">
+            <div class="year-fallback">2027</div>
+            <canvas id="yearParticles"></canvas>
+            <span class="year-caption">A YEAR OF POSSIBILITIES</span>
           </div>
-          <p class="date">December 31 <span>✦</span> Midnight</p>
+          <div class="lantern lantern-one" aria-hidden="true"><span>愿</span></div>
+          <div class="lantern lantern-two" aria-hidden="true"><span>新</span></div>
+          <div class="lantern lantern-three" aria-hidden="true"><span>年</span></div>
+          <div class="sky-sparkles" aria-hidden="true">
+            <i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i>
+          </div>
+          <p class="date">DECEMBER 31 <span>✦</span> MIDNIGHT</p>
         </div>
+      </section>
+      <section class="wish-draw" id="wish" aria-label="抽取新年祝福">
+        <p class="draw-note">在新年的第一片星光里，收下一份专属祝福</p>
+        <button class="draw-button" id="drawButton" type="button">
+          <span>✨ 点击抽取新年好运</span>
+        </button>
+        <p class="draw-hint">每一次勇敢点击，都是奔向好运的开始</p>
       </section>
     </main>
 
-    <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle" hidden>
-      <button class="close-modal" id="closeModal" type="button" aria-label="Close">×</button>
-      <p class="eyebrow"><span></span> Your wish</p>
-      <h2 id="wishTitle">What are you wishing for?</h2>
-      <form id="wishForm">
-        <input id="wishInput" type="text" maxlength="80" placeholder="Write it in the starlight…" autocomplete="off" />
-        <button class="primary" type="submit"><span>Send to the Stars</span><span class="arrow">↗</span></button>
-      </form>
-    </div>
+    <div class="blessing-toast" id="blessingToast" role="status" aria-live="polite"></div>
+    <div class="family-notice" id="familyNotice" aria-live="polite"></div>
 
     <script src="script.js"></script>
   </body>
