@@ -1,5 +1,7 @@
 const starCanvas = document.getElementById("stars");
 const starContext = starCanvas.getContext("2d");
+const fireworksCanvas = document.getElementById("fireworks");
+const fireworksContext = fireworksCanvas.getContext("2d");
 const trophyCanvas = document.getElementById("trophyParticles");
 const trophyContext = trophyCanvas.getContext("2d");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -7,6 +9,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 let stars = [];
 let fireworks = [];
 let trophyPoints = [];
+let celebrationLevel = 0;
 
 function resizeCanvas(canvas, context) {
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -19,11 +22,12 @@ function resizeCanvas(canvas, context) {
 
 function resizeStars() {
   const { width, height } = resizeCanvas(starCanvas, starContext);
-  stars = Array.from({ length: Math.floor(window.innerWidth / 8) }, () => ({
+  const starCount = Math.floor(window.innerWidth / 4.5) * (1 + celebrationLevel * 0.55);
+  stars = Array.from({ length: starCount }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    radius: Math.random() * 1.2 + 0.2,
-    alpha: Math.random() * 0.55 + 0.2,
+    radius: Math.random() * 1.3 + 0.3 + celebrationLevel * 0.08,
+    alpha: Math.random() * 0.5 + 0.3,
     phase: Math.random() * Math.PI * 2
   }));
 }
@@ -101,17 +105,17 @@ function launchFirework(
     [255, 107, 107],
     [255, 255, 240]
   ];
-  const count = Math.round(34 * intensity);
+  const count = Math.round(82 * intensity);
   for (let i = 0; i < count; i += 1) {
     const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
-    const speed = 0.7 + Math.random() * 2.2;
-    const life = 65 + Math.random() * 35;
+    const speed = 1.6 + Math.random() * 3.2;
+    const life = 85 + Math.random() * 45;
     fireworks.push({
       x,
       y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      radius: Math.random() * 1.4 + 0.7,
+      radius: Math.random() * 2.2 + 1.2,
       life,
       maxLife: life,
       color: palette[Math.floor(Math.random() * palette.length)]
@@ -130,30 +134,31 @@ function draw(time = 0) {
     starContext.fill();
   });
 
+  fireworksContext.clearRect(0, 0, width, height);
   fireworks = fireworks.filter((particle) => {
     particle.x += particle.vx;
     particle.y += particle.vy;
     particle.vy += 0.018;
     particle.life -= 1;
-    starContext.beginPath();
-    starContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+    fireworksContext.beginPath();
+    fireworksContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
     const alpha = Math.max(0, particle.life / particle.maxLife);
-    starContext.fillStyle = `rgba(${particle.color.join(",")},${alpha})`;
-    starContext.shadowBlur = 10;
-    starContext.shadowColor = `rgba(${particle.color.join(",")},${alpha})`;
-    starContext.fill();
-    starContext.shadowBlur = 0;
+    fireworksContext.fillStyle = `rgba(${particle.color.join(",")},${alpha})`;
+    fireworksContext.shadowBlur = 16;
+    fireworksContext.shadowColor = `rgba(${particle.color.join(",")},${alpha})`;
+    fireworksContext.fill();
+    fireworksContext.shadowBlur = 0;
     return particle.life > 0;
   });
 
   const trophyBounds = trophyCanvas.getBoundingClientRect();
   trophyContext.clearRect(0, 0, trophyBounds.width, trophyBounds.height);
   trophyPoints.forEach((point) => {
-    const alpha = 0.46 + (Math.sin(time * 0.002 + point.phase) + 1) * 0.27;
+    const alpha = Math.min(1, 0.46 + (Math.sin(time * 0.002 + point.phase) + 1) * 0.27 + celebrationLevel * 0.035);
     trophyContext.beginPath();
-    trophyContext.arc(point.x, point.y, point.radius, 0, Math.PI * 2);
+    trophyContext.arc(point.x, point.y, point.radius + celebrationLevel * 0.1, 0, Math.PI * 2);
     trophyContext.fillStyle = `rgba(255, ${Math.floor(205 + alpha * 50)}, 30, ${alpha})`;
-    trophyContext.shadowBlur = point.radius > 1.3 ? 8 : 0;
+    trophyContext.shadowBlur = (point.radius > 1.3 ? 8 : 0) + celebrationLevel * 2;
     trophyContext.shadowColor = "#ffd700";
     trophyContext.fill();
   });
@@ -164,6 +169,7 @@ function draw(time = 0) {
 
 function resizeAll() {
   resizeStars();
+  resizeCanvas(fireworksCanvas, fireworksContext);
   makeTrophyParticles();
 }
 
@@ -236,12 +242,16 @@ drawButton.addEventListener("click", () => {
 
   const centerX = window.innerWidth / 2;
   const centerY = window.innerHeight * 0.47;
+  celebrationLevel = Math.min(5, celebrationLevel + 1);
+  resizeStars();
+  scene.style.setProperty("--trophy-brightness", String(1 + celebrationLevel * 0.16));
   scene.classList.remove("celebrate");
   void scene.offsetWidth;
   scene.classList.add("celebrate");
-  launchFirework(centerX - 72, centerY, 1.25);
-  launchFirework(centerX + 66, centerY - 28, 1.15);
-  launchFirework(centerX, centerY + 22, 1.3);
+  launchFirework(centerX - 150, centerY - 30, 1.45);
+  window.setTimeout(() => launchFirework(centerX + 145, centerY - 40, 1.45), 150);
+  window.setTimeout(() => launchFirework(centerX, centerY + 20, 1.6), 300);
+  window.setTimeout(() => blessingToast.classList.add("show"), 180);
   if (reducedMotion) requestAnimationFrame(draw);
 
   window.setTimeout(() => {
@@ -249,5 +259,5 @@ drawButton.addEventListener("click", () => {
     familyNotice.classList.remove("show");
     scene.classList.remove("celebrate");
     drawButton.disabled = false;
-  }, 4200);
+  }, 5200);
 });
